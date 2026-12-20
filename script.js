@@ -46,7 +46,7 @@ const recipes = {
     }
 };
 
-// Remove measurements from ingredient names
+// Clean ingredient names
 function cleanIngredientName(ingredient) {
     return ingredient
         .replace(/\s*\([^)]*\)/g, "")
@@ -81,21 +81,20 @@ function findRecipe(availableIngredients) {
         if (matchPercentage >= 50) {
 
             recommendations[recipe] = {
-                matched: matched,
-                missing: missing,
+                matched,
+                missing,
                 percentage: matchPercentage
             };
         }
     }
 
-    // Sort recipes from highest to lowest match
     return Object.fromEntries(
         Object.entries(recommendations)
             .sort((a, b) => b[1].percentage - a[1].percentage)
     );
 }
 
-// Get ingredients from database
+// Get all ingredients
 const allIngredients = [
     ...new Set(
         Object.values(recipes)
@@ -126,7 +125,7 @@ allIngredients.forEach(ingredient => {
     ingredientList.appendChild(label);
 });
 
-// Recipe finder button
+// Find recipes button
 findButton.addEventListener("click", function () {
 
     const selectedIngredients = Array.from(
@@ -142,14 +141,12 @@ findButton.addEventListener("click", function () {
 
     const recommendations = findRecipe(selectedIngredients);
 
-    // No matching recipes
     if (Object.keys(recommendations).length === 0) {
         recipeResults.textContent =
             "No recipes found. To order in, use this Uber Eats gift card code: UPAJYR7HKDK9VZ33";
         return;
     }
 
-    // Results heading
     const heading = document.createElement("h2");
     heading.textContent = "Recommended Recipes";
     recipeResults.appendChild(heading);
@@ -175,7 +172,6 @@ findButton.addEventListener("click", function () {
 
         recipeDiv.appendChild(recipeName);
         recipeDiv.appendChild(percentage);
-        recipeDiv.appendChild(matched);
         recipeDiv.appendChild(missing);
 
         recipeResults.appendChild(recipeDiv);
