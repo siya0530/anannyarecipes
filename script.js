@@ -46,6 +46,12 @@ const recipes = {
     }
 };
 
+// Remove measurements from ingredient names
+
+function cleanIngredientName(ingredient) {
+    return ingredient.replace(/\s*\([^)]*\)/g, "");
+}
+
 function findRecipe(availableIngredients) {
 
     const recommendations = {};
