@@ -1,84 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Recipe Website</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Recipe Finder</title>
+    <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <header>
-        <h1>My Recipe Collection</h1>
-        <p>Your personal recipe and grocery assistant</p>
-    </header>
+    <h1>Find Recipes</h1>
 
-    <nav>
-        <button onclick="showSection('database')">
-            Recipe Database
-        </button>
+    <h2>Select Your Available Ingredients</h2>
 
-        <button onclick="showSection('grocery')">
-            Grocery List
-        </button>
+    <!-- Checkboxes will be generated here -->
+    <div id="ingredient-list"></div>
 
-        <button onclick="showSection('finder')">
-            Recipe Finder
-        </button>
-    </nav>
+    <button id="find-recipes">Find Recipes</button>
 
-    <main>
-
-        <!-- RECIPE DATABASE -->
-
-        <section id="database">
-            <h2>Recipe Database</h2>
-            <div id="recipeDisplay"></div>
-        </section>
-
-
-        <!-- GROCERY LIST GENERATOR -->
-
-        <section id="grocery" hidden>
-            <h2>Grocery List Generator</h2>
-
-            <p>Select the recipes you want to make:</p>
-
-            <div id="recipeCheckboxes"></div>
-
-            <button onclick="generateGroceryList()">
-                Generate Grocery List
-            </button>
-
-            <div id="groceryResults"></div>
-        </section>
-
-
-        <!-- RECIPE FINDER -->
-
-        <section id="finder" hidden>
-            <h2>Recipe Finder</h2>
-
-            <p>Enter the ingredients you currently have:</p>
-
-            <textarea
-                id="availableIngredients"
-                placeholder="Example: butter, onions, garlic cloves, pasta (cups)"
-            ></textarea>
-
-            <button onclick="searchRecipes()">
-                Find Recipes
-            </button>
-
-            <div id="recipeResults"></div>
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
+    <!-- Recipe recommendations will appear here -->
+    <div id="recipe-results"></div>
 
 </body>
 </html>
