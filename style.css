@@ -58,11 +58,13 @@ h2 {
 #ingredient-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 15px;
+    gap: 14px 18px;
+
     background-color: #fffefa;
-    padding: 28px;
+    padding: 30px;
     border-radius: 16px;
     margin-bottom: 25px;
+
     border: 1px solid #e9e5da;
     box-shadow: 0 4px 15px rgba(70, 80, 60, 0.05);
 }
@@ -70,17 +72,21 @@ h2 {
 #ingredient-list label {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
+    gap: 12px;
+
     width: 100%;
     min-width: 0;
-    min-height: 45px;
-    padding: 10px 12px;
+    min-height: 52px;
+
+    padding: 12px 15px;
+
     background-color: #f7f5f0;
-    border: 1px solid transparent;
+    border: 1px solid #e9e5da;
     border-radius: 10px;
+
     cursor: pointer;
     transition: all 0.2s ease;
+
     font-size: 14px;
 }
 
@@ -90,10 +96,16 @@ h2 {
     transform: translateY(-2px);
 }
 
+#ingredient-list label span {
+    line-height: 1.4;
+}
+
 #ingredient-list input {
     accent-color: #748b68;
-    width: 17px;
-    height: 17px;
+
+    width: 18px;
+    height: 18px;
+
     margin: 0;
     cursor: pointer;
     flex-shrink: 0;
@@ -187,33 +199,22 @@ h2 {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 600px) {
-
-    body {
-        padding: 25px 15px;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
+@media (max-width: 700px) {
 
     #ingredient-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 18px;
-        gap: 9px;
+        gap: 12px;
     }
 
     #ingredient-list label {
         font-size: 13px;
-        padding: 10px;
+        padding: 12px;
     }
 
-    #find-recipes {
-        width: 100%;
-    }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
 
     #ingredient-list {
         grid-template-columns: 1fr;
