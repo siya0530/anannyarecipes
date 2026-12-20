@@ -57,8 +57,8 @@ h2 {
 
 #ingredient-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 13px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 15px;
     background-color: #fffefa;
     padding: 28px;
     border-radius: 16px;
@@ -70,8 +70,12 @@ h2 {
 #ingredient-list label {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 10px;
-    padding: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 12px;
     background-color: #f7f5f0;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -90,6 +94,7 @@ h2 {
     accent-color: #748b68;
     width: 17px;
     height: 17px;
+    margin: 0;
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -193,7 +198,7 @@ h2 {
     }
 
     #ingredient-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 18px;
         gap: 9px;
     }
