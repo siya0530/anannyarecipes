@@ -166,10 +166,6 @@ findButton.addEventListener("click", function () {
         percentage.textContent =
             `Match: ${details.percentage.toFixed(0)}%`;
 
-        const matched = document.createElement("p");
-        matched.textContent =
-            "Available ingredients: " + details.matched.join(", ");
-
         const missing = document.createElement("p");
         missing.textContent =
             "Missing ingredients: " +
