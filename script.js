@@ -47,18 +47,20 @@ const recipes = {
 };
 
 // Remove measurements from ingredient names
-
 function cleanIngredientName(ingredient) {
-    return ingredient.replace(/\s*\([^)]*\)/g, "");
+    return ingredient
+        .replace(/\s*\([^)]*\)/g, "")
+        .trim()
+        .toLowerCase();
 }
 
+// Find matching recipes
 function findRecipe(availableIngredients) {
 
     const recommendations = {};
 
-    // case-insensitive
     const available = new Set(
-        availableIngredients.map(item => item.trim().toLowerCase())
+        availableIngredients.map(cleanIngredientName)
     );
 
     for (const [recipe, ingredients] of Object.entries(recipes)) {
@@ -66,17 +68,17 @@ function findRecipe(availableIngredients) {
         const required = Object.keys(ingredients);
 
         const matched = required.filter(ingredient =>
-            available.has(ingredient.toLowerCase())
+            available.has(cleanIngredientName(ingredient))
         );
 
         const missing = required.filter(ingredient =>
-            !available.has(ingredient.toLowerCase())
+            !available.has(cleanIngredientName(ingredient))
         );
 
         const matchPercentage =
             (matched.length / required.length) * 100;
 
-        if (matchPercentage > 50) {
+        if (matchPercentage >= 50) {
 
             recommendations[recipe] = {
                 matched: matched,
@@ -86,10 +88,14 @@ function findRecipe(availableIngredients) {
         }
     }
 
-    return recommendations;
+    // Sort recipes from highest to lowest match
+    return Object.fromEntries(
+        Object.entries(recommendations)
+            .sort((a, b) => b[1].percentage - a[1].percentage)
+    );
 }
 
-// get ingredients from database
+// Get ingredients from database
 const allIngredients = [
     ...new Set(
         Object.values(recipes)
@@ -97,12 +103,12 @@ const allIngredients = [
     )
 ];
 
-// html elements
+// HTML elements
 const ingredientList = document.getElementById("ingredient-list");
 const findButton = document.getElementById("find-recipes");
 const recipeResults = document.getElementById("recipe-results");
 
-// checkboxes
+// Generate ingredient checkboxes
 allIngredients.forEach(ingredient => {
 
     const label = document.createElement("label");
@@ -111,15 +117,16 @@ allIngredients.forEach(ingredient => {
     checkbox.type = "checkbox";
     checkbox.value = ingredient;
 
+    const text = document.createElement("span");
+    text.textContent = cleanIngredientName(ingredient);
+
     label.appendChild(checkbox);
-    label.appendChild(document.createTextNode(" " + ingredient));
+    label.appendChild(text);
 
     ingredientList.appendChild(label);
-    ingredientList.appendChild(document.createElement("br"));
-
 });
 
-// recipe finder button 
+// Recipe finder button
 findButton.addEventListener("click", function () {
 
     const selectedIngredients = Array.from(
@@ -135,16 +142,19 @@ findButton.addEventListener("click", function () {
 
     const recommendations = findRecipe(selectedIngredients);
 
-    // results display 
+    // No matching recipes
     if (Object.keys(recommendations).length === 0) {
-        recipeResults.textContent = "No recipes found. To order in, use this Uber Eats gift card code: UPAJYR7HKDK9VZ33";
+        recipeResults.textContent =
+            "No recipes found. To order in, use this Uber Eats gift card code: UPAJYR7HKDK9VZ33";
         return;
     }
 
+    // Results heading
     const heading = document.createElement("h2");
     heading.textContent = "Recommended Recipes";
     recipeResults.appendChild(heading);
 
+    // Display recommendations
     for (const [recipe, details] of Object.entries(recommendations)) {
 
         const recipeDiv = document.createElement("div");
@@ -156,9 +166,16 @@ findButton.addEventListener("click", function () {
         percentage.textContent =
             `Match: ${details.percentage.toFixed(0)}%`;
 
+        const matched = document.createElement("p");
+        matched.textContent =
+            "Available ingredients: " + details.matched.join(", ");
+
         const missing = document.createElement("p");
         missing.textContent =
-            "Missing: " + details.missing.join(", ");
+            "Missing ingredients: " +
+            (details.missing.length > 0
+                ? details.missing.join(", ")
+                : "You have everything.");
 
         recipeDiv.appendChild(recipeName);
         recipeDiv.appendChild(percentage);
