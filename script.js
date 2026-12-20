@@ -71,7 +71,7 @@ function findRecipe(availableIngredients) {
 
     const recommendations = {};
 
-    // Make ingredient comparisons case-insensitive
+    // case-insensitive
     const available = new Set(
         availableIngredients.map(item => item.trim().toLowerCase())
     );
@@ -103,3 +103,157 @@ function findRecipe(availableIngredients) {
 
     return recommendations;
 }
+
+
+// website sections
+
+function showSection(sectionName) {
+
+    const sections = ["database", "grocery", "finder"];
+
+    sections.forEach(section => {
+        document.getElementById(section).hidden =
+            section !== sectionName;
+    });
+}
+
+
+// display recipes
+
+function displayRecipes() {
+
+    const display = document.getElementById("recipeDisplay");
+
+    display.innerHTML = "";
+
+    for (const [recipe, ingredients] of Object.entries(recipes)) {
+
+        let html = `<div class="recipe-card">`;
+        html += `<h3>${recipe}</h3>`;
+        html += `<ul>`;
+
+        for (const [ingredient, quantity] of
+            Object.entries(ingredients)) {
+
+            html += `<li>${ingredient}: ${quantity}</li>`;
+        }
+
+        html += `</ul></div>`;
+
+        display.innerHTML += html;
+    }
+}
+
+
+// selecting recipes
+
+function displayRecipeCheckboxes() {
+
+    const container =
+        document.getElementById("recipeCheckboxes");
+
+    container.innerHTML = "";
+
+    for (const recipe of Object.keys(recipes)) {
+
+        container.innerHTML += `
+            <label class="recipe-option">
+                <input type="checkbox" value="${recipe}">
+                ${recipe}
+            </label>
+        `;
+    }
+}
+
+
+// grocery list generator 
+
+function generateGroceryList() {
+
+    const selectedRecipes = [
+        ...document.querySelectorAll(
+            "#recipeCheckboxes input:checked"
+        )
+    ].map(checkbox => checkbox.value);
+
+    if (selectedRecipes.length === 0) {
+        document.getElementById("groceryResults").innerHTML =
+            "<p>Please select at least one recipe.</p>";
+        return;
+    }
+
+    const groceryList = makeGroceryList(selectedRecipes);
+
+    let html = "<h3>Your Grocery List</h3><ul>";
+
+    for (const [ingredient, quantity] of
+        Object.entries(groceryList)) {
+
+        html += `<li>${ingredient}: ${quantity}</li>`;
+    }
+
+    html += "</ul>";
+
+    document.getElementById("groceryResults").innerHTML = html;
+}
+
+
+// recipe finder
+
+function searchRecipes() {
+
+    const input = document.getElementById(
+        "availableIngredients"
+    ).value;
+
+    const availableIngredients = input
+        .split(",")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+
+    const recommendations =
+        findRecipe(availableIngredients);
+
+    const results =
+        document.getElementById("recipeResults");
+
+    if (Object.keys(recommendations).length === 0) {
+        results.innerHTML =
+            "<p>No recipes found with more than 50% of their ingredients available.</p>";
+        return;
+    }
+
+    let html = "<h3>Recommended Recipes</h3>";
+
+    for (const [recipe, details] of
+        Object.entries(recommendations)) {
+
+        html += `
+            <div class="recipe-card">
+                <h3>${recipe}</h3>
+
+                <p>
+                    Match: ${details.percentage.toFixed(1)}%
+                </p>
+
+                <p><strong>Missing ingredients:</strong></p>
+
+                <ul>
+                    ${
+                        details.missing.length
+                        ? details.missing.map(item =>
+                            `<li>${item}</li>`
+                          ).join("")
+                        : "<li>None!</li>"
+                    }
+                </ul>
+            </div>
+        `;
+    }
+
+    results.innerHTML = html;
+}
+
+
+displayRecipes();
+displayRecipeCheckboxes();
