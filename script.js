@@ -46,27 +46,6 @@ const recipes = {
     }
 };
 
-
-function makeGroceryList(selectedRecipes) {
-
-    const groceryList = {};
-
-    for (const recipe of selectedRecipes) {
-
-        const ingredients = recipes[recipe];
-
-        for (const [ingredient, quantity] of
-            Object.entries(ingredients)) {
-
-            groceryList[ingredient] =
-                (groceryList[ingredient] || 0) + quantity;
-        }
-    }
-
-    return groceryList;
-}
-
-
 function findRecipe(availableIngredients) {
 
     const recommendations = {};
@@ -104,156 +83,87 @@ function findRecipe(availableIngredients) {
     return recommendations;
 }
 
+// get ingredients from database
+const allIngredients = [
+    ...new Set(
+        Object.values(recipes)
+            .flatMap(ingredients => Object.keys(ingredients))
+    )
+];
 
-// website sections
+// html elements
+const ingredientList = document.getElementById("ingredient-list");
+const findButton = document.getElementById("find-recipes");
+const recipeResults = document.getElementById("recipe-results");
 
-function showSection(sectionName) {
+// checkboxes
+allIngredients.forEach(ingredient => {
 
-    const sections = ["database", "grocery", "finder"];
+    const label = document.createElement("label");
 
-    sections.forEach(section => {
-        document.getElementById(section).hidden =
-            section !== sectionName;
-    });
-}
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = ingredient;
 
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(" " + ingredient));
 
-// display recipes
+    ingredientList.appendChild(label);
+    ingredientList.appendChild(document.createElement("br"));
 
-function displayRecipes() {
+});
 
-    const display = document.getElementById("recipeDisplay");
+// recipe finder button 
+findButton.addEventListener("click", function () {
 
-    display.innerHTML = "";
+    const selectedIngredients = Array.from(
+        ingredientList.querySelectorAll("input:checked")
+    ).map(checkbox => checkbox.value);
 
-    for (const [recipe, ingredients] of Object.entries(recipes)) {
+    recipeResults.innerHTML = "";
 
-        let html = `<div class="recipe-card">`;
-        html += `<h3>${recipe}</h3>`;
-        html += `<ul>`;
-
-        for (const [ingredient, quantity] of
-            Object.entries(ingredients)) {
-
-            html += `<li>${ingredient}: ${quantity}</li>`;
-        }
-
-        html += `</ul></div>`;
-
-        display.innerHTML += html;
-    }
-}
-
-
-// selecting recipes
-
-function displayRecipeCheckboxes() {
-
-    const container =
-        document.getElementById("recipeCheckboxes");
-
-    container.innerHTML = "";
-
-    for (const recipe of Object.keys(recipes)) {
-
-        container.innerHTML += `
-            <label class="recipe-option">
-                <input type="checkbox" value="${recipe}">
-                ${recipe}
-            </label>
-        `;
-    }
-}
-
-
-// grocery list generator 
-
-function generateGroceryList() {
-
-    const selectedRecipes = [
-        ...document.querySelectorAll(
-            "#recipeCheckboxes input:checked"
-        )
-    ].map(checkbox => checkbox.value);
-
-    if (selectedRecipes.length === 0) {
-        document.getElementById("groceryResults").innerHTML =
-            "<p>Please select at least one recipe.</p>";
+    if (selectedIngredients.length === 0) {
+        recipeResults.textContent = "Please select at least one ingredient!";
         return;
     }
 
-    const groceryList = makeGroceryList(selectedRecipes);
+    const recommendations = findRecipe(selectedIngredients);
 
-    let html = "<h3>Your Grocery List</h3><ul>";
-
-    for (const [ingredient, quantity] of
-        Object.entries(groceryList)) {
-
-        html += `<li>${ingredient}: ${quantity}</li>`;
-    }
-
-    html += "</ul>";
-
-    document.getElementById("groceryResults").innerHTML = html;
-}
-
-
-// recipe finder
-
-function searchRecipes() {
-
-    const input = document.getElementById(
-        "availableIngredients"
-    ).value;
-
-    const availableIngredients = input
-        .split(",")
-        .map(item => item.trim())
-        .filter(item => item.length > 0);
-
-    const recommendations =
-        findRecipe(availableIngredients);
-
-    const results =
-        document.getElementById("recipeResults");
-
+    // results display 
     if (Object.keys(recommendations).length === 0) {
-        results.innerHTML =
-            "<p>No recipes found with more than 50% of their ingredients available.</p>";
+        recipeResults.textContent = "No recipes found. Try selecting more ingredients!";
         return;
     }
 
-    let html = "<h3>Recommended Recipes</h3>";
+    const heading = document.createElement("h2");
+    heading.textContent = "Your Recommended Recipes";
+    recipeResults.appendChild(heading);
 
-    for (const [recipe, details] of
-        Object.entries(recommendations)) {
+    for (const [recipe, details] of Object.entries(recommendations)) {
 
-        html += `
-            <div class="recipe-card">
-                <h3>${recipe}</h3>
+        const recipeDiv = document.createElement("div");
 
-                <p>
-                    Match: ${details.percentage.toFixed(1)}%
-                </p>
+        const recipeName = document.createElement("h3");
+        recipeName.textContent = recipe;
 
-                <p><strong>Missing ingredients:</strong></p>
+        const percentage = document.createElement("p");
+        percentage.textContent =
+            `Match: ${details.percentage.toFixed(0)}%`;
 
-                <ul>
-                    ${
-                        details.missing.length
-                        ? details.missing.map(item =>
-                            `<li>${item}</li>`
-                          ).join("")
-                        : "<li>None!</li>"
-                    }
-                </ul>
-            </div>
-        `;
+        const matched = document.createElement("p");
+        matched.textContent =
+            "You have: " + details.matched.join(", ");
+
+        const missing = document.createElement("p");
+        missing.textContent =
+            "Missing: " + details.missing.join(", ");
+
+        recipeDiv.appendChild(recipeName);
+        recipeDiv.appendChild(percentage);
+        recipeDiv.appendChild(matched);
+        recipeDiv.appendChild(missing);
+
+        recipeResults.appendChild(recipeDiv);
     }
 
-    results.innerHTML = html;
-}
-
-
-displayRecipes();
-displayRecipeCheckboxes();
+});
