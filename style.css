@@ -6,12 +6,22 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Arial', sans-serif;
     background-color: #f7f5f0;
     color: #333;
     margin: 0;
-    padding: 30px 20px;
-    line-height: 1.5;
+    padding: 40px 25px;
+    line-height: 1.6;
+}
+
+body > h1,
+body > h2,
+#ingredient-list,
+#find-recipes,
+#recipe-results {
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
@@ -19,23 +29,25 @@ body {
 
 h1 {
     text-align: center;
-    font-size: 32px;
-    margin-bottom: 35px;
-    position: relative;
+    font-size: 36px;
+    color: #52654b;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
 }
 
 h1::after {
     content: "";
     display: block;
     width: 65px;
-    height: 3px;
-    background-color: #748b68;
+    height: 4px;
+    background-color: #91a484;
     margin: 12px auto 0;
     border-radius: 5px;
 }
 
 h2 {
     font-size: 22px;
+    color: #52654b;
     margin-top: 0;
     margin-bottom: 20px;
 }
@@ -46,27 +58,32 @@ h2 {
 #ingredient-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
+    gap: 13px;
+    background-color: #fffefa;
+    padding: 28px;
+    border-radius: 16px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9e5da;
+    box-shadow: 0 4px 15px rgba(70, 80, 60, 0.05);
 }
 
 #ingredient-list label {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px;
+    gap: 10px;
+    padding: 12px;
     background-color: #f7f5f0;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
+    font-size: 14px;
 }
 
 #ingredient-list label:hover {
-    background-color: #eae6dc;
+    background-color: #eaeede;
+    border-color: #cbd6c1;
+    transform: translateY(-2px);
 }
 
 #ingredient-list input {
@@ -83,28 +100,34 @@ h2 {
 #find-recipes {
     display: block;
     width: 250px;
-    margin: 25px auto 35px;
+    margin: 30px auto 40px;
     padding: 16px 25px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: #748b68;
     color: white;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(93, 114, 83, 0.2);
+    transition: all 0.2s ease;
 }
 
 #find-recipes:hover {
     background-color: #5d7253;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(93, 114, 83, 0.25);
+}
+
+#find-recipes:active {
+    transform: translateY(0);
 }
 
 
 /* RECIPE RESULTS */
 
 #recipe-results {
-    margin-top: 25px;
+    margin-top: 30px;
 }
 
 #recipe-results h2 {
@@ -113,25 +136,31 @@ h2 {
 }
 
 #recipe-results > div {
-    background-color: white;
-    border: none;
-    border-left: 5px solid #748b68;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background-color: #fffefa;
+    border: 1px solid #e9e5da;
+    border-left: 5px solid #91a484;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(70, 80, 60, 0.05);
+    transition: transform 0.2s ease;
+}
+
+#recipe-results > div:hover {
+    transform: translateY(-2px);
 }
 
 #recipe-results h3 {
-    color: #5d7253;
-    font-size: 19px;
+    color: #52654b;
+    font-size: 20px;
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 #recipe-results p {
     margin: 8px 0;
     color: #666;
+    font-size: 14px;
 }
 
 
@@ -142,12 +171,25 @@ h2 {
 }
 
 
+/* ACCESSIBILITY */
+
+#find-recipes:focus-visible,
+#ingredient-list input:focus-visible {
+    outline: 3px solid #a9b99e;
+    outline-offset: 3px;
+}
+
+
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
 
+    body {
+        padding: 25px 15px;
+    }
+
     h1 {
-        font-size: 26px;
+        font-size: 28px;
     }
 
     #ingredient-list {
@@ -157,7 +199,8 @@ h2 {
     }
 
     #ingredient-list label {
-        font-size: 14px;
+        font-size: 13px;
+        padding: 10px;
     }
 
     #find-recipes {
