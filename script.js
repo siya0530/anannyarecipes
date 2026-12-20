@@ -129,7 +129,7 @@ findButton.addEventListener("click", function () {
     recipeResults.innerHTML = "";
 
     if (selectedIngredients.length === 0) {
-        recipeResults.textContent = "Please select at least one ingredient!";
+        recipeResults.textContent = "No ingredients selected.";
         return;
     }
 
@@ -137,12 +137,12 @@ findButton.addEventListener("click", function () {
 
     // results display 
     if (Object.keys(recommendations).length === 0) {
-        recipeResults.textContent = "No recipes found. Try selecting more ingredients!";
+        recipeResults.textContent = "No recipes found. To order in, use this Uber Eats gift card code: UPAJYR7HKDK9VZ33";
         return;
     }
 
     const heading = document.createElement("h2");
-    heading.textContent = "Your Recommended Recipes";
+    heading.textContent = "Recommended Recipes";
     recipeResults.appendChild(heading);
 
     for (const [recipe, details] of Object.entries(recommendations)) {
@@ -155,10 +155,6 @@ findButton.addEventListener("click", function () {
         const percentage = document.createElement("p");
         percentage.textContent =
             `Match: ${details.percentage.toFixed(0)}%`;
-
-        const matched = document.createElement("p");
-        matched.textContent =
-            "You have: " + details.matched.join(", ");
 
         const missing = document.createElement("p");
         missing.textContent =
