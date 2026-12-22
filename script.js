@@ -1,4 +1,3 @@
-
 const recipes = {
     "Ricotta Pasta": {
         "butter (tbsp)": 2,
@@ -43,7 +42,77 @@ const recipes = {
         "gochujang paste (tbsp)": 3,
         "cream (cups)": 1,
         "pasta (cups)": 2
+    },
+
+    "Cooker Chicken": {
+        "chicken (grams)": 250,
+        "onions": 2,
+        "tomatoes": 1,
+        "ginger-garlic paste (tsp)": 2,
+        "yogurt (tbsp)": 1 
+    },
+
+    "Chilli": {
+        "beef (lb)": 1,
+        "onions": 1,
+        "garlic cloves": 2,
+        "tomato paste (tbsp)": 2,
+        "broth (cups)": 3,
+        "butter (tbsp)": 2,
+        "black beans (cans)": 1,
+        "shredded cheese (cups)": 1,
+        "tortilla chips (bags)": 0.5,
+        "sour cream (cups)": 0.5
+    },
+
+    "Nachos": {
+        "chipotle peppers in adobo (cans)": 1,
+        "black beans (cans)": 1,
+        "onions": 1/2,
+        "red peppers": 1/2,
+        "tortilla chips (bags)": 1/5,
+        "shredded cheese (cups)": 3,
+        "salsa (cans)": 1,
+        "avocados": 1,
+        "tomatoes": 1/2,
+        "sour cream (cups)": 0.5
+    },
+
+    "Shakshuka": {
+        "eggs": 2,
+        "tomato sauce (cans)": 0.5,
+        "onions": 0.5,
+        "garlic cloves": 2,
+        "shredded cheese (cups)": 1,
+        "bread slices": 1
+    },
+
+    "Beef Shawarma Roll": {
+        "beef (lb)": 1,
+        "pitas": 5,
+        "red onions": 1,
+        "tomatoes": 1,
+        "garlic cloves": 4,
+        "onions": 1
+    },
+
+    "Lebanese Chicken and Potatoes": {
+        "chicken thighs": 8,
+        "lemons": 1,
+        "potatoes": 2,
+        "chicken broth (cups)": 2
+    },
+
+    "Shrimp Noodle Soup": {
+        "shrimp (pieces)": 13,
+        "vinegar (tbsp)": 2,
+        "soy sauce (tbsp)": 3,
+        "chicken broth (cups)": 4,
+        "mushrooms (cups)": 2,
+        "cornstarch (tbsp)": 2,
+        "rice noodles (grams)": 150
     }
+
 };
 
 // Clean ingredient names
