@@ -45,7 +45,7 @@ const recipes = {
     },
 
     "Cooker Chicken": {
-        "chicken (grams)": 250,
+        "chicken thighs": 2,
         "onions": 2,
         "tomatoes": 1,
         "ginger-garlic paste (tsp)": 2,
@@ -97,9 +97,9 @@ const recipes = {
     },
 
     "Lebanese Chicken and Potatoes": {
-        "chicken thighs": 8,
+        "chicken thighs": 2,
         "lemons": 1,
-        "potatoes": 2,
+        "potatoes": 1,
         "chicken broth (cups)": 2
     },
 
